@@ -1,0 +1,12 @@
+@model ModeloAcceso
+@{ViewData["Title"]="Configurar la gestión integral";}
+<div class="encabezado-pagina"><div><span class="sobretitulo">GESTIÓN INTEGRAL</span><h1>Configurar el acceso del taller</h1><p class="texto-secundario">Registra los datos de tu taller y crea el primer usuario administrador.</p></div></div>
+<section class="tarjeta"><form class="formulario-gestion" method="post">@Html.AntiForgeryToken()<div asp-validation-summary="All" class="errores-formulario" role="alert"></div><div class="rejilla-formulario">
+<div class="campo-formulario"><label for="nombre-taller">Nombre del taller</label><input id="nombre-taller" name="NombreTaller" value="@Model.NombreTaller" maxlength="20" required/></div>
+<div class="campo-formulario"><label for="nit">NIT o RUC</label><input id="nit" name="DocumentoTributario" value="@Model.DocumentoTributario" inputmode="numeric" pattern="[0-9]+" required/></div>
+<div class="campo-formulario"><label for="direccion">Dirección del taller</label><input id="direccion" name="Direccion" value="@Model.Direccion" maxlength="100" required/></div>
+<div class="campo-formulario"><label for="telefono">Teléfono del taller</label><input id="telefono" name="Telefono" value="@Model.Telefono" inputmode="numeric" pattern="[0-9]{1,10}" required/></div>
+<div class="campo-formulario"><label for="usuario">Usuario administrador</label><input id="usuario" name="Usuario" value="@Model.Usuario" maxlength="50" autocomplete="username" required/></div>
+<div class="campo-formulario"><label for="correo">Correo del administrador</label><input id="correo" type="email" name="Correo" value="@Model.Correo" maxlength="100" required/></div>
+<div class="campo-formulario"><label for="clave">Contraseña del administrador</label><input id="clave" type="password" name="Clave" minlength="8" maxlength="128" autocomplete="new-password" required/></div>
+</div><div class="pie-formulario"><span>Este paso se muestra una sola vez.</span><button class="boton boton-principal" type="submit">Crear acceso del taller</button></div></form></section>

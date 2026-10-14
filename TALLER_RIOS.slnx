@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SOFT_TALLER/SOFT_TALLER.csproj" />
+  <Project Path="API_TALLER/API_TALLER.csproj" />
+</Solution>

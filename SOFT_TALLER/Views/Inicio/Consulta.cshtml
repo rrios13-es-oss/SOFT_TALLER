@@ -1,0 +1,9 @@
+@model ModeloListado
+@{ ViewData["Title"] = Model.Titulo; }
+<div class="encabezado-pagina"><div><span class="sobretitulo">GESTIÓN DEL TALLER</span><h1>@Model.Titulo</h1><p class="texto-secundario">@Model.Descripcion</p></div><a class="boton boton-borde" href="/">Volver al panel</a></div>
+<section class="tarjeta"><div class="cabecera-tarjeta"><h2>Registros del taller</h2><span class="etiqueta-suave">@(Model.ConexionDisponible ? Model.Filas.Count + " registros" : "Sin conexión")</span></div>
+@if(!Model.ConexionDisponible) { <div class="estado-vacio" role="status"><strong>No se pudieron consultar los registros.</strong><p>Comprueba la conexión con el taller y actualiza la página.</p></div> }
+else if(Model.Filas.Count == 0) { <div class="estado-vacio"><span class="icono-vacio"><svg><use href="#icono-caja"/></svg></span><strong>Aún no hay registros</strong><p>Los datos aparecerán aquí cuando se registren en el taller.</p></div> }
+else { <div class="tabla-adaptable"><table class="tabla-sistema"><thead><tr>@foreach(var columna in Model.Columnas) { <th>@columna</th> }</tr></thead><tbody>@foreach(var fila in Model.Filas) { <tr>@foreach(var celda in fila) { <td>@celda</td> }</tr> }</tbody></table></div> }
+@if(Model.LimiteAlcanzado) { <p class="nota-grafico">Se muestran los primeros 200 registros.</p> }
+</section>

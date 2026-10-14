@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/.vs/
+**/Registros/
+**/*.user
+**/*.suo
+**/Respaldos/
+*.bak
+*.mdf
+*.ldf
+.env
+.env.*
+appsettings.Local.json

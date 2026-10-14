@@ -45,4 +45,3 @@ También se puede utilizar la variable `DeepSeek__ClaveApi`. El modelo se config
 - `Documentacion`: alcance funcional, decisiones y prediseño pendiente de aprobación.
 
 La solución no elimina físicamente los registros desde las pantallas de gestión. La bitácora permite consultar las operaciones; no representa una copia de todas las versiones anteriores de cada campo.
-

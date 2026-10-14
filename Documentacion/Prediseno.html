@@ -1,0 +1,248 @@
+<div id="rios-prediseno">
+  <div class="viz-carousel" aria-label="Diseños de Taller Ríos" data-previous-label="Anterior" data-next-label="Siguiente">
+    <section data-variant="Lateral compacta" aria-label="Diseño con navegación lateral">
+      <div class="rios-aplicacion" data-distribucion="lateral" aria-label="Taller Ríos · Lateral compacta"></div>
+    </section>
+    <section data-variant="Barra superior" aria-label="Diseño con navegación superior" hidden>
+      <div class="rios-aplicacion" data-distribucion="superior" aria-label="Taller Ríos · Barra superior"></div>
+    </section>
+  </div>
+</div>
+<style>
+#rios-prediseno {font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.5;color:#2d3550}
+#rios-prediseno *{box-sizing:border-box}
+#rios-prediseno [hidden]{display:none!important}
+#rios-prediseno .rios-aplicacion{--rios-fondo:#f0f2f5;--rios-lateral:#2d3550;--rios-profundo:#252a42;--rios-acento:#5a7fa8;--rios-suave:#7a9fc8;--rios-texto:#2d3550;--rios-secundario:#5a7fa8;--rios-blanco:#fff;--rios-borde:#dde3ec;--rios-contraste:#b8c2d4;--rios-espacio:22px;--rios-radio:10px;display:grid;grid-template-columns:214px minmax(0,1fr);min-height:860px;background:var(--rios-fondo);color:var(--rios-texto);border-radius:12px;overflow:hidden;border:1px solid var(--rios-borde)}
+#rios-prediseno .rios-aplicacion[data-noche="true"]{--rios-fondo:#17191d;--rios-lateral:#202226;--rios-profundo:#16181b;--rios-acento:#b8c2d4;--rios-suave:#b8c2d4;--rios-texto:#e8e9ec;--rios-secundario:#b9bec6;--rios-blanco:#25282d;--rios-borde:#3e434c;--rios-contraste:#b9bec6;color-scheme:dark}
+#rios-prediseno .rios-barra{padding:22px 14px;background:var(--rios-lateral);color:var(--rios-contraste);display:flex;flex-direction:column;gap:30px}
+#rios-prediseno .rios-marca{padding:0 8px;display:flex;align-items:center;gap:10px;color:#fff;font-size:17px;font-weight:700;letter-spacing:1px}
+#rios-prediseno .rios-marca i,#rios-prediseno .rios-marca svg{width:25px;height:25px;color:var(--rios-suave)}
+#rios-prediseno .rios-marca b{color:var(--rios-suave)}
+#rios-prediseno .rios-marca small{display:block;font-size:10px;font-weight:400;letter-spacing:1.1px;color:var(--rios-contraste)}
+#rios-prediseno .rios-navegacion{display:grid;gap:6px}
+#rios-prediseno button,#rios-prediseno input,#rios-prediseno select,#rios-prediseno textarea{font:inherit}
+#rios-prediseno button{color:inherit}
+#rios-prediseno .rios-nav{width:100%;text-align:left;display:flex;align-items:center;gap:10px;padding:12px 10px;min-height:46px;background:transparent;border:0;border-radius:7px;color:var(--rios-contraste);font-size:13px}
+#rios-prediseno .rios-nav svg,#rios-prediseno .rios-nav i{width:18px;height:18px;flex:none}
+#rios-prediseno .rios-nav[aria-current="page"]{background:var(--rios-profundo);color:#fff;box-shadow:inset 3px 0 var(--rios-suave)}
+#rios-prediseno .rios-pie-menu{margin-top:auto;padding:14px 8px 2px;border-top:1px solid var(--rios-suave);font-size:12px}
+#rios-prediseno .rios-pie-menu strong{display:block;color:#fff;font-weight:500;margin-top:3px}
+#rios-prediseno .rios-zona{min-width:0}
+#rios-prediseno .rios-cabecera{padding:18px 24px;background:var(--rios-blanco);border-bottom:1px solid var(--rios-borde);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#rios-prediseno .rios-cabecera strong{font-weight:500;font-size:13px}
+#rios-prediseno .rios-cabecera small{display:block;font-size:11px;color:var(--rios-secundario)}
+#rios-prediseno .rios-tema{display:flex;gap:8px;align-items:center;min-height:44px;font-size:12px}
+#rios-prediseno .rios-tema input{appearance:none;position:relative;width:38px;height:22px;border:1px solid var(--rios-borde);border-radius:20px;background:var(--rios-fondo)}
+#rios-prediseno .rios-tema input::before{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--rios-acento)}
+#rios-prediseno .rios-tema input:checked{background:var(--rios-acento)}
+#rios-prediseno .rios-tema input:checked::before{left:18px;background:var(--rios-blanco)}
+#rios-prediseno .rios-tema svg{width:17px;height:17px}
+#rios-prediseno .rios-contenido{padding:var(--rios-espacio);min-width:0}
+#rios-prediseno .rios-ruta{display:flex;gap:8px;align-items:center;margin-bottom:20px;flex-wrap:wrap;font-size:12px;color:var(--rios-secundario)}
+#rios-prediseno .rios-ruta button{border:0;background:transparent;padding:4px 0;min-height:32px;font-size:12px}
+#rios-prediseno h1,#rios-prediseno h2,#rios-prediseno h3,#rios-prediseno p{margin:0}
+#rios-prediseno h1{font-size:26px;line-height:1.2;letter-spacing:-.6px;font-weight:600}
+#rios-prediseno h2{font-size:17px;font-weight:600}
+#rios-prediseno h3{font-size:15px;font-weight:600}
+#rios-prediseno .rios-titulo{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+#rios-prediseno .rios-titulo p{margin-top:7px;color:var(--rios-secundario);font-size:13px;max-width:560px}
+#rios-prediseno .rios-etiqueta{display:inline-block;font-size:11px;color:var(--rios-secundario);border:1px solid var(--rios-borde);background:var(--rios-blanco);border-radius:6px;padding:4px 8px}
+#rios-prediseno .rios-boton{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--rios-borde);border-radius:6px;background:var(--rios-blanco);padding:10px 13px;min-height:44px;font-size:12px;font-weight:500}
+#rios-prediseno .rios-boton.rios-principal{background:var(--rios-lateral);color:#fff;border-color:var(--rios-lateral)}
+#rios-prediseno .rios-boton svg{width:16px;height:16px}
+#rios-prediseno .rios-acciones{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#rios-prediseno .rios-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#rios-prediseno .rios-tarjeta{display:flex;gap:14px;text-align:left;align-items:flex-start;padding:20px;border:1px solid var(--rios-borde);border-radius:var(--rios-radio);background:var(--rios-blanco);min-width:0;min-height:128px}
+#rios-prediseno .rios-tarjeta:hover{border-color:var(--rios-acento)}
+#rios-prediseno .rios-tarjeta>svg,#rios-prediseno .rios-tarjeta>i{width:21px;height:21px;color:var(--rios-acento);flex:none;margin-top:3px}
+#rios-prediseno .rios-tarjeta strong{display:block;font-size:15px;font-weight:600}
+#rios-prediseno .rios-tarjeta small{display:block;color:var(--rios-secundario);font-size:12px;line-height:1.5;margin-top:6px}
+#rios-prediseno .rios-abrir{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--rios-acento);margin-top:12px}
+#rios-prediseno .rios-abrir svg{width:14px;height:14px}
+#rios-prediseno .rios-panel{border:1px solid var(--rios-borde);border-radius:var(--rios-radio);background:var(--rios-blanco);padding:20px;margin-top:16px;min-width:0}
+#rios-prediseno .rios-panel-cabecera{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+#rios-prediseno .rios-panel-cabecera p{font-size:12px;color:var(--rios-secundario);margin-top:5px}
+#rios-prediseno .rios-totales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+#rios-prediseno .rios-total{padding:16px;border:1px solid var(--rios-borde);background:var(--rios-blanco);border-radius:var(--rios-radio)}
+#rios-prediseno .rios-total span{display:block;font-size:12px;color:var(--rios-secundario)}
+#rios-prediseno .rios-total strong{display:block;font-size:25px;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}
+#rios-prediseno .rios-total small{font-size:11px;color:var(--rios-secundario)}
+#rios-prediseno .rios-tabla-contenedor{overflow-x:auto;max-width:100%}
+#rios-prediseno table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}
+#rios-prediseno th{font-weight:500;background:var(--rios-fondo);padding:11px 12px}
+#rios-prediseno td{padding:14px 12px;border-bottom:1px solid var(--rios-borde)}
+#rios-prediseno .rios-vacio{text-align:center;padding:35px 12px;color:var(--rios-secundario)}
+#rios-prediseno .rios-vacio p{margin-bottom:14px;font-size:13px}
+#rios-prediseno .rios-estados{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#rios-prediseno .rios-estados button{padding:10px 12px;border:1px solid var(--rios-borde);border-radius:6px;background:var(--rios-blanco);min-height:44px;font-size:12px}
+#rios-prediseno .rios-estados button[aria-pressed="true"]{background:var(--rios-lateral);color:#fff;border-color:var(--rios-lateral)}
+#rios-prediseno .rios-estados span{margin-left:8px;font-variant-numeric:tabular-nums}
+#rios-prediseno .rios-formulario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:15px 0}
+#rios-prediseno .rios-campo{display:grid;gap:6px;min-width:0;font-size:12px;font-weight:500}
+#rios-prediseno .rios-campo input,#rios-prediseno .rios-campo select,#rios-prediseno .rios-campo textarea{min-width:0;width:100%;border:1px solid var(--rios-borde);border-radius:6px;background:var(--rios-blanco);padding:10px 11px;min-height:44px;color:var(--rios-texto);font-size:14px}
+#rios-prediseno .rios-campo textarea{min-height:94px;resize:vertical}
+#rios-prediseno .rios-campo small{font-size:11px;font-weight:400;color:var(--rios-secundario)}
+#rios-prediseno .rios-separador{margin:22px 0 12px;border:0;border-top:1px solid var(--rios-borde)}
+#rios-prediseno .rios-nota{margin:15px 0;font-size:12px;color:var(--rios-secundario)}
+#rios-prediseno .rios-matriz input{width:18px;height:18px;accent-color:var(--rios-acento)}
+#rios-prediseno .rios-matriz td{text-align:center}
+#rios-prediseno .rios-matriz td:first-child{text-align:left}
+#rios-prediseno .rios-banda{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;background:var(--rios-lateral);color:#fff;border-radius:8px;margin:18px 0;font-size:12px}
+#rios-prediseno .rios-final{padding:15px 0 0;font-size:11px;color:var(--rios-secundario);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#rios-prediseno .rios-aplicacion[data-distribucion="superior"]{display:block}
+#rios-prediseno [data-distribucion="superior"] .rios-barra{padding:18px 22px 12px;gap:18px}
+#rios-prediseno [data-distribucion="superior"] .rios-marca{padding:0}
+#rios-prediseno [data-distribucion="superior"] .rios-navegacion{display:flex;gap:4px;flex-wrap:wrap}
+#rios-prediseno [data-distribucion="superior"] .rios-nav{width:auto;flex:1;min-width:130px;padding:10px 8px;font-size:12px}
+#rios-prediseno [data-distribucion="superior"] .rios-nav:first-child{flex:0}
+#rios-prediseno [data-distribucion="superior"] .rios-pie-menu{display:none}
+#rios-prediseno [data-distribucion="superior"] .rios-rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:750px){#rios-prediseno .rios-aplicacion{grid-template-columns:1fr;min-height:1160px}#rios-prediseno .rios-barra{padding:16px;gap:16px}#rios-prediseno .rios-navegacion{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#rios-prediseno .rios-nav{font-size:12px;padding:10px 8px}#rios-prediseno .rios-pie-menu{display:none}#rios-prediseno .rios-cabecera{padding:14px 16px}#rios-prediseno .rios-contenido{padding:18px}#rios-prediseno [data-distribucion="superior"] .rios-rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){#rios-prediseno .rios-rejilla,#rios-prediseno [data-distribucion="superior"] .rios-rejilla,#rios-prediseno .rios-formulario{grid-template-columns:1fr}#rios-prediseno .rios-totales{grid-template-columns:repeat(2,minmax(0,1fr))}#rios-prediseno h1{font-size:23px}#rios-prediseno .rios-panel{padding:15px}#rios-prediseno .rios-tarjeta{padding:17px;min-height:110px}#rios-prediseno .rios-aplicacion{min-height:1420px}}
+</style>
+<script>
+(() => {
+  const raiz = document.getElementById('rios-prediseno');
+  const modulos = [
+    {id:'administracion',nombre:'Administración',icono:'settings',descripcion:'Configuración del taller, personas y acceso al sistema.',entidades:['taller','usuarios','roles','funciones','personal','bitacora']},
+    {id:'clientes',nombre:'Clientes y unidades',icono:'truck',descripcion:'Registros independientes e historial de las unidades atendidas.',entidades:['clientes','remolques','semirremolques']},
+    {id:'ordenes',nombre:'Órdenes y servicios',icono:'wrench',descripcion:'Seguimiento del trabajo, servicios, insumos utilizados y cobros.',entidades:['ordenes','servicios','categorias']},
+    {id:'inventario',nombre:'Inventario y compras',icono:'package',descripcion:'Insumos por almacén, movimientos y gastos del taller.',entidades:['insumos','almacenes','compras']},
+    {id:'reportes',nombre:'Reportes',icono:'chart-no-axes-combined',descripcion:'Indicadores, cartera, historial de operaciones y asistente.',entidades:['indicadores','cartera','historial','asistente']}
+  ];
+  const entidades = {
+    taller:{nombre:'Datos del taller',icono:'building-2',detalle:'Nombre, NIT, dirección y datos de contacto.',columnas:['Nombre','NIT','Dirección','Teléfono'],campos:['Nombre del taller','NIT','Dirección','Teléfono']},
+    usuarios:{nombre:'Usuarios',icono:'user-round',detalle:'Registro, estado y rol de cada usuario.',columnas:['Usuario','Correo','Rol','Estado'],campos:['Usuario','Correo','Rol|Administrador|Operador','Estado|Activo|Inactivo','Contraseña inicial:password']},
+    roles:{nombre:'Roles',icono:'shield-check',detalle:'Registro de roles y matriz de accesos y restricciones.',columnas:['Rol','Descripción','Accesos'],campos:['Nombre del rol','Descripción']},
+    funciones:{nombre:'Funciones y permisos',icono:'lock-keyhole',detalle:'Accesos y restricciones que se asignan a cada rol.',columnas:['Función','Descripción','Roles asignados'],campos:['Nombre de la función','Descripción']},
+    personal:{nombre:'Personal',icono:'users-round',detalle:'Trabajadores, especialidad y cargo.',columnas:['Nombre','Especialidad','Cargo','Taller'],campos:['Nombre','Especialidad','Cargo','Taller|Taller Ríos']},
+    bitacora:{nombre:'Bitácora',icono:'notebook-tabs',detalle:'Operaciones registradas con fecha y usuario.',columnas:['Fecha','Usuario','Acción','Descripción'],lectura:true},
+    clientes:{nombre:'Clientes',icono:'contact-round',detalle:'Registro de clientes, unidades y órdenes relacionadas.',columnas:['Cliente','CI / NIT','Teléfono','Correo'],campos:['Nombre','Apellido','CI / NIT','Teléfono','Correo']},
+    remolques:{nombre:'Remolques',icono:'truck',detalle:'Placa, marca, color y propietario.',columnas:['Placa','Marca','Color','Cliente'],campos:['Placa','Marca','Color','Cliente|Seleccionar cliente']},
+    semirremolques:{nombre:'Semirremolques',icono:'container',detalle:'Código, capacidad, estado y remolque relacionado.',columnas:['Código','Capacidad','Estado','Remolque'],campos:['Código','Capacidad de carga:number','Estado|Disponible|En reparación','Remolque|Seleccionar remolque','Descripción']},
+    ordenes:{nombre:'Órdenes de trabajo',icono:'clipboard-list',detalle:'En espera, activas y terminadas; servicios, consumo de insumos y abonos dentro de cada orden.',columnas:['Orden','Cliente / unidad','Fecha','Responsable','Total Bs','Estado'],campos:['Cliente|Seleccionar cliente','Remolque|Seleccionar unidad','Semirremolque|Sin semirremolque','Trabajador responsable|Seleccionar trabajador','Fecha:date','Observaciones']},
+    servicios:{nombre:'Servicios',icono:'wrench',detalle:'Catálogo de servicios con precio en bolivianos y categoría.',columnas:['Servicio','Categoría','Precio Bs','Descripción'],campos:['Nombre del servicio','Descripción','Precio del servicio (Bs):number','Categoría|Seleccionar categoría']},
+    categorias:{nombre:'Categorías',icono:'tags',detalle:'Clasificación de los servicios.',columnas:['Nombre','Descripción','Estado'],campos:['Nombre','Descripción','Estado|Activa|Inactiva']},
+    insumos:{nombre:'Insumos y existencias',icono:'package',detalle:'Registro de insumos, stock por almacén y movimientos.',columnas:['Insumo','Unidad de medida','Stock total','Mínimo','Precio Bs'],campos:['Nombre del insumo','Tipo','Unidad de medida|Unidad|Kilogramo|Metro|Litro','Precio unitario (Bs):number']},
+    almacenes:{nombre:'Almacenes',icono:'warehouse',detalle:'Nombre, ubicación y taller al que pertenece.',columnas:['Almacén','Ubicación','Taller'],campos:['Nombre del almacén','Ubicación','Taller|Taller Ríos']},
+    compras:{nombre:'Compras y gastos',icono:'receipt',detalle:'Registro de egresos con su detalle y almacén de destino.',columnas:['Compra / gasto','Fecha','Descripción','Total Bs','Estado'],campos:['Tipo|Compra de insumos|Gasto del taller','Descripción','Fecha:date','Número de comprobante']},
+    indicadores:{nombre:'Indicador general',icono:'chart-no-axes-combined',detalle:'Órdenes, usuarios activos y resultados económicos con filtros.',lectura:true},
+    cartera:{nombre:'Cartera',icono:'wallet',detalle:'Cobros, compras y gastos, saldo neto y cuentas pendientes.',lectura:true},
+    historial:{nombre:'Historial de operaciones',icono:'history',detalle:'Movimientos del taller por fecha, usuario y operación.',columnas:['Fecha','Usuario','Operación','Referencia'],lectura:true},
+    asistente:{nombre:'Asistente del taller',icono:'message-square',detalle:'Consulta y apoyo para la gestión del taller.',lectura:true}
+  };
+  const icono = nombre => `<i data-lucide="${nombre}" aria-hidden="true"></i>`;
+  const boton = (texto,accion,principal=false) => `<button type="button" class="rios-boton cursor-interaction ${principal?'rios-principal':''}" data-accion="${accion}">${texto}</button>`;
+  const tabla = (columnas,nota='Aún no hay registros en esta vista.') => `<div class="rios-tabla-contenedor"><table><thead><tr>${columnas.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody><tr><td class="rios-vacio" colspan="${columnas.length}">${nota}</td></tr></tbody></table></div>`;
+  const campo = (definicion,indice) => {
+    const [etiquetaTipo,...opciones] = definicion.split('|');
+    const [etiqueta,tipo='text'] = etiquetaTipo.split(':');
+    return `<label class="rios-campo">${etiqueta}${opciones.length?`<select name="campo-${indice}">${opciones.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="campo-${indice}" type="${tipo}" ${tipo==='number'?'min="0" step="0.01"':''} placeholder="${tipo==='text'?etiqueta:''}">`}</label>`;
+  };
+  const totales = pares => `<div class="rios-totales">${pares.map(([etiqueta,valor,nota=''])=>`<div class="rios-total"><span>${etiqueta}</span><strong>${valor}</strong>${nota?`<small>${nota}</small>`:''}</div>`).join('')}</div>`;
+  const tarjetas = ids => `<div class="rios-rejilla">${ids.map(id=>{const e=entidades[id];return `<button type="button" class="rios-tarjeta cursor-interaction" data-entidad="${id}">${icono(e.icono)}<span><strong>${e.nombre}</strong><small>${e.detalle}</small><span class="rios-abrir">Abrir ${icono('arrow-up-right')}</span></span></button>`;}).join('')}</div>`;
+  let restaurado = window.openai?.widgetState;
+  const preferencias = restaurado?.privateContent?.rios || {};
+  const escenarios = [];
+  function recordar() {
+    const privado={rios:Object.fromEntries(escenarios.map(s=>[s.estilo,{modulo:s.modulo,entidad:s.entidad,noche:s.noche}]))};
+    window.openai?.setWidgetState({modelContent:{proyecto:'TALLER RIOS',navegacion:'cinco módulos directos',cartera:'dinero cobrado, abonos y saldo pendiente'},privateContent:privado})?.catch(()=>{});
+  }
+  for (const aplicacion of raiz.querySelectorAll('.rios-aplicacion')) {
+    const estilo = aplicacion.dataset.distribucion;
+    const previo = preferencias[estilo] || {};
+    const s = {aplicacion,estilo,modulo:modulos.some(m=>m.id===previo.modulo)?previo.modulo:'inicio',entidad:entidades[previo.entidad]?previo.entidad:null,noche:previo.noche===true,pantalla:'lista',estadoOrden:'En espera',detalle:'Servicios',compacto:false};
+    escenarios.push(s);
+    aplicacion.innerHTML = `<aside class="rios-barra"><div class="rios-marca">${icono('wrench')}<span>TALLER <b>RIOS</b><small>GESTIÓN INTEGRAL</small></span></div><nav class="rios-navegacion" aria-label="Módulos del taller"><button type="button" class="rios-nav cursor-interaction" data-modulo="inicio">${icono('layout-dashboard')}<span>Inicio</span></button>${modulos.map(m=>`<button type="button" class="rios-nav cursor-interaction" data-modulo="${m.id}">${icono(m.icono)}<span>${m.nombre}</span></button>`).join('')}</nav><div class="rios-pie-menu">Gestión de operaciones<strong>Taller Ríos</strong></div></aside><div class="rios-zona"><header class="rios-cabecera"><div><strong>GESTIÓN INTEGRAL</strong><small>Prediseño · sin datos de producción</small></div><label class="rios-tema">${icono('sun')}<span>Día</span><input type="checkbox" role="switch" aria-label="Usar tema nocturno" ${s.noche?'checked':''}><span>Noche</span>${icono('moon')}</label></header><main class="rios-contenido"></main></div>`;
+    const contenido = aplicacion.querySelector('.rios-contenido');
+    function renderizar() {
+      aplicacion.dataset.noche = String(s.noche);
+      aplicacion.style.setProperty('--rios-espacio',s.compacto?'16px':'22px');
+      for(const n of aplicacion.querySelectorAll('[data-modulo]')) {
+        if(n.dataset.modulo===s.modulo)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');
+      }
+      const modulo = modulos.find(m=>m.id===s.modulo);
+      const entidad = entidades[s.entidad];
+      const titulo = s.modulo==='inicio'?'Gestión integral':entidad?.nombre || modulo.nombre;
+      let cuerpo = '';
+      const ruta = `<div class="rios-ruta"><button type="button" data-modulo="inicio" class="cursor-interaction">Inicio</button>${modulo?`<span>/</span><button type="button" data-modulo="${modulo.id}" class="cursor-interaction">${modulo.nombre}</button>`:''}${entidad?`<span>/</span><span>${entidad.nombre}</span>`:''}</div>`;
+      const cabecera = (subtitulo,acciones='') => `<div class="rios-titulo"><div><h1>${titulo}</h1><p>${subtitulo}</p></div>${acciones}</div>`;
+      if(s.modulo==='inicio') {
+        cuerpo = cabecera('Elige un módulo para trabajar con sus registros.', '<span class="rios-etiqueta">Panel del taller</span>') + `<div class="rios-rejilla">${modulos.map(m=>`<button type="button" class="rios-tarjeta cursor-interaction" data-modulo="${m.id}">${icono(m.icono)}<span><strong>${m.nombre}</strong><small>${m.descripcion}</small><span class="rios-abrir">Abrir módulo ${icono('arrow-up-right')}</span></span></button>`).join('')}</div>`;
+      } else if(!entidad) {
+        cuerpo = cabecera(modulo.descripcion) + tarjetas(modulo.entidades);
+      } else if(s.pantalla==='formulario') {
+        cuerpo = cabecera(`Registrar ${entidad.nombre.toLowerCase()}.`,boton('Volver al registro','volver'));
+        cuerpo += `<section class="rios-panel"><h2>Nuevo registro</h2><form data-formulario="registro"><div class="rios-formulario">${(entidad.campos||[]).map(campo).join('')}</div>${s.entidad==='ordenes'?'<p class="rios-nota">La orden inicia en espera. Los servicios, insumos y cobros se registran en su ficha.</p>':''}<div class="rios-acciones">${boton('Guardar','guardar',true)}${boton('Cancelar','volver')}</div></form><p class="rios-nota" data-mensaje aria-live="polite"></p></section>`;
+      } else if(s.entidad==='indicadores') {
+        cuerpo = cabecera('Órdenes y resultados económicos del período seleccionado.') + `<section class="rios-panel"><div class="rios-formulario">${['Desde:date','Hasta:date','Usuario|Todos los usuarios'].map(campo).join('')}</div>${boton('Aplicar filtros','filtros',true)}<p class="rios-nota" data-mensaje aria-live="polite"></p></section>`;
+        cuerpo += totales([['Órdenes en espera','0'],['Órdenes activas','0'],['Órdenes terminadas','0'],['Usuarios activos','0'],['Total de órdenes','0'],['Ingresos cobrados','Bs 0,00'],['Compras y gastos','Bs 0,00'],['Saldo neto','Bs 0,00']]);
+        cuerpo += `<section class="rios-panel"><h2>Órdenes del período</h2>${tabla(['Orden','Fecha','Usuario','Estado','Total Bs','Cobrado Bs'])}</section>`;
+      } else if(s.entidad==='cartera') {
+        cuerpo = cabecera('Dinero cobrado, egresos y saldo disponible.') + totales([['Ingresos cobrados','Bs 0,00'],['Compras y gastos','Bs 0,00'],['Saldo neto','Bs 0,00'],['Por cobrar','Bs 0,00']]);
+        cuerpo += `<section class="rios-panel"><div class="rios-panel-cabecera"><h2>Movimientos económicos</h2><span class="rios-etiqueta">Ingresos y egresos</span></div>${tabla(['Fecha','Tipo','Orden / compra','Concepto','Importe Bs'])}</section>`;
+      } else if(s.entidad==='asistente') {
+        cuerpo = cabecera('Apoyo para las consultas del taller.') + `<section class="rios-panel"><label class="rios-campo">Consulta<textarea placeholder="Escribe tu consulta sobre la gestión del taller"></textarea></label><div class="rios-acciones" style="margin-top:15px">${boton('Enviar consulta','asistente',true)}</div><p class="rios-nota" data-mensaje aria-live="polite"></p></section>`;
+      } else if(s.pantalla==='permisos') {
+        cuerpo = cabecera('Accesos y restricciones por rol.',boton('Volver al registro','volver')) + `<section class="rios-panel"><div class="rios-formulario">${campo('Rol|Seleccionar rol|Administrador|Operador',0)}</div><div class="rios-tabla-contenedor"><table class="rios-matriz"><thead><tr><th>Función</th><th>Consultar</th><th>Registrar</th><th>Editar</th><th>Anular</th></tr></thead><tbody>${['Usuarios','Clientes','Órdenes','Servicios','Insumos','Compras','Cobros','Reportes'].map((f,i)=>`<tr><td>${f}</td>${['Consultar','Registrar','Editar','Anular'].map(a=>`<td><input type="checkbox" aria-label="${a} ${f}" ${i>0&&a==='Consultar'?'checked':''}></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="rios-acciones" style="margin-top:18px">${boton('Guardar permisos','guardar',true)}</div><p class="rios-nota" data-mensaje aria-live="polite"></p></section>`;
+      } else if(s.pantalla==='ficha-orden') {
+        cuerpo = cabecera('Vista ilustrativa de una orden activa.',boton('Volver a las órdenes','volver')) + `<div class="rios-banda"><span>Orden de ejemplo · Activa</span><span>Cliente / remolque / semirremolque vinculados</span></div>`;
+        cuerpo += totales([['Total del trabajo','Bs 0,00'],['Cobrado','Bs 0,00'],['Saldo pendiente','Bs 0,00']]);
+        cuerpo += `<div class="rios-estados" aria-label="Contenido de la orden">${['Servicios','Insumos utilizados','Cobros','Historial'].map(d=>`<button type="button" class="cursor-interaction" data-detalle="${d}" aria-pressed="${s.detalle===d}">${d}</button>`).join('')}</div><section class="rios-panel">`;
+        if(s.detalle==='Servicios') cuerpo += `<div class="rios-panel-cabecera"><h2>Servicios de la orden</h2><span class="rios-etiqueta">Puedes agregar varios servicios</span></div>${tabla(['Servicio','Cantidad','Precio pactado Bs','Subtotal Bs'])}<div class="rios-formulario">${['Servicio|Seleccionar servicio','Cantidad:number','Precio pactado (Bs):number'].map(campo).join('')}</div>${boton('Agregar servicio','guardar',true)}`;
+        if(s.detalle==='Insumos utilizados') cuerpo += `<div class="rios-panel-cabecera"><h2>Consumo de insumos</h2><span class="rios-etiqueta">Descuenta las existencias</span></div>${tabla(['Insumo','Almacén','Cantidad','Fecha'])}<div class="rios-formulario">${['Insumo|Seleccionar insumo','Almacén|Seleccionar almacén','Cantidad a utilizar:number'].map(campo).join('')}</div>${boton('Registrar consumo','guardar',true)}`;
+        if(s.detalle==='Cobros') cuerpo += `<div class="rios-panel-cabecera"><h2>Abonos y pagos</h2><span class="rios-etiqueta">Ingreso efectivamente cobrado</span></div>${tabla(['Fecha','Usuario','Medio de pago','Importe Bs'])}<div class="rios-formulario">${['Monto del abono (Bs):number','Medio de pago|Efectivo|Transferencia','Referencia o comprobante'].map(campo).join('')}</div>${boton('Registrar abono','guardar',true)}`;
+        if(s.detalle==='Historial') cuerpo += `<h2>Historial de la orden</h2>${tabla(['Fecha','Usuario','Operación','Detalle'])}`;
+        cuerpo += `<p class="rios-nota" data-mensaje aria-live="polite"></p></section><div class="rios-acciones" style="margin-top:18px">${boton('Terminar orden','terminar')}</div>`;
+      } else if(s.pantalla==='ficha-insumo') {
+        cuerpo = cabecera('Existencias y movimientos dentro del insumo.',boton('Volver a insumos','volver')) + `<div class="rios-banda"><span>Insumo de ejemplo</span><span>Unidad de medida / precio</span></div><section class="rios-panel"><div class="rios-panel-cabecera"><h2>Existencias por almacén</h2>${boton('Registrar existencia','existencia',true)}</div>${tabla(['Almacén','Cantidad actual','Stock mínimo','Última actualización'])}<div class="rios-formulario" data-extra hidden>${['Almacén|Seleccionar almacén','Cantidad inicial:number','Stock mínimo:number'].map(campo).join('')}${boton('Guardar existencia','guardar',true)}</div><p class="rios-nota" data-mensaje aria-live="polite"></p></section><section class="rios-panel"><h2>Movimientos del insumo</h2>${tabla(['Fecha','Almacén','Entrada / salida','Cantidad','Orden / compra'])}</section>`;
+      } else if(s.pantalla==='ficha-compra') {
+        cuerpo = cabecera('Detalle dentro de la compra; ingreso al almacén al confirmarla.',boton('Volver a compras','volver')) + `<div class="rios-banda"><span>Compra de ejemplo · Borrador</span><span>Total: Bs 0,00</span></div><section class="rios-panel"><h2>Detalle de compra</h2>${tabla(['Insumo','Almacén destino','Cantidad','Precio unitario Bs','Subtotal Bs'])}<div class="rios-formulario">${['Insumo|Seleccionar insumo','Almacén destino|Seleccionar almacén','Cantidad:number','Precio unitario (Bs):number'].map(campo).join('')}</div><div class="rios-acciones">${boton('Agregar al detalle','guardar')}${boton('Confirmar compra','guardar',true)}</div><p class="rios-nota" data-mensaje aria-live="polite"></p></section>`;
+      } else {
+        let acciones = entidad.lectura?'':boton(`${icono('plus')} Registrar`,'registrar',true);
+        cuerpo = cabecera(entidad.detalle,acciones);
+        if(s.entidad==='ordenes') cuerpo += `<div class="rios-estados" aria-label="Estados de las órdenes">${['En espera','Activas','Terminadas'].map(e=>`<button type="button" class="cursor-interaction" data-estado="${e}" aria-pressed="${s.estadoOrden===e}">${e}<span>0</span></button>`).join('')}</div>`;
+        cuerpo += `<section class="rios-panel"><div class="rios-panel-cabecera"><h2>Registro de ${entidad.nombre.toLowerCase()}</h2><span class="rios-etiqueta">Vista de ejemplo</span></div>${tabla(entidad.columnas||['Registro','Descripción'])}`;
+        if(s.entidad==='roles'||s.entidad==='funciones') cuerpo += `<div class="rios-acciones" style="margin-top:16px">${boton('Configurar permisos por rol','permisos')}</div>`;
+        if(s.entidad==='ordenes') cuerpo += `<div class="rios-acciones" style="margin-top:16px">${boton('Ver ficha de una orden activa','orden-ejemplo')}</div>`;
+        if(s.entidad==='insumos') cuerpo += `<div class="rios-acciones" style="margin-top:16px">${boton('Ver ficha de un insumo','insumo-ejemplo')}</div>`;
+        if(s.entidad==='compras') cuerpo += `<div class="rios-acciones" style="margin-top:16px">${boton('Ver compra con detalle','compra-ejemplo')}</div>`;
+        if(['clientes','remolques','semirremolques'].includes(s.entidad)) cuerpo += `<p class="rios-nota">Desde cada registro se accederá a las órdenes y al historial de la unidad.</p>`;
+        cuerpo += '</section>';
+      }
+      contenido.innerHTML = ruta+cuerpo+'<div class="rios-final"><span>TALLER RIOS · Gestión integral</span><span>Prediseño</span></div>';
+      if(globalThis.lucide)lucide.createIcons({attrs:{width:16,height:16}});
+    }
+    aplicacion.querySelector('.rios-tema input').addEventListener('change',e=>{s.noche=e.target.checked;renderizar();recordar();});
+    aplicacion.addEventListener('submit',e=>e.preventDefault());
+    aplicacion.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.modulo){s.modulo=b.dataset.modulo;s.entidad=null;s.pantalla='lista';renderizar();recordar();return;}
+      if(b.dataset.entidad){s.entidad=b.dataset.entidad;s.pantalla='lista';renderizar();recordar();return;}
+      if(b.dataset.estado){s.estadoOrden=b.dataset.estado;renderizar();return;}
+      if(b.dataset.detalle){s.detalle=b.dataset.detalle;renderizar();return;}
+      const accion=b.dataset.accion;
+      if(accion==='registrar')s.pantalla='formulario';
+      else if(accion==='volver')s.pantalla='lista';
+      else if(accion==='permisos')s.pantalla='permisos';
+      else if(accion==='orden-ejemplo'){s.pantalla='ficha-orden';s.detalle='Servicios';}
+      else if(accion==='insumo-ejemplo')s.pantalla='ficha-insumo';
+      else if(accion==='compra-ejemplo')s.pantalla='ficha-compra';
+      else if(accion==='existencia'){contenido.querySelector('[data-extra]').hidden=false;return;}
+      else if(['guardar','filtros','asistente','terminar'].includes(accion)){
+        const mensaje=contenido.querySelector('[data-mensaje]');
+        if(mensaje)mensaje.textContent=accion==='filtros'?'Vista filtrada de ejemplo.':accion==='asistente'?'Vista del asistente. En el sistema se conectará a la API configurada.':'Prediseño: los datos de esta vista no se guardan.';
+        if(accion==='terminar')contenido.querySelector('.rios-banda span').textContent='Orden de ejemplo · Terminada';
+        return;
+      } else return;
+      renderizar();recordar();
+    });
+    renderizar();
+    if(globalThis.Tweak){const ajuste=new Tweak({container:aplicacion,onChange:renderizar});ajuste.addToggle(s,'compacto',{label:'Espaciado compacto'});}
+  }
+  window.addEventListener('openai:set_globals',e=>{
+    const nuevo=e.detail?.globals?.widgetState?.privateContent?.rios;if(!nuevo)return;
+    for(const s of escenarios){if(nuevo[s.estilo]?.noche!==undefined){s.noche=nuevo[s.estilo].noche;s.aplicacion.dataset.noche=String(s.noche);s.aplicacion.querySelector('.rios-tema input').checked=s.noche;}}
+  });
+})();
+</script>

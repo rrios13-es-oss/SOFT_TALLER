@@ -1,0 +1,3 @@
+@model ModeloError
+@{ ViewData["Title"] = "No se pudo completar la solicitud"; }
+<section class="tarjeta estado-vacio"><h1>No se pudo completar la solicitud</h1><p>Vuelve al panel e intenta de nuevo.</p><a class="boton boton-principal" href="/">Volver al panel</a>@if(Model.IdentificadorSolicitud is not null) { <small>Referencia: @Model.IdentificadorSolicitud</small> }</section>

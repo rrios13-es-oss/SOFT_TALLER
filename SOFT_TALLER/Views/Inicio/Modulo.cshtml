@@ -1,0 +1,6 @@
+@model DefinicionModulo
+@using SOFT_TALLER.Servicios
+@{ViewData["Title"]=Model.Titulo;}
+<div class="encabezado-pagina"><div><span class="sobretitulo">GESTIÓN INTEGRAL</span><h1>@Model.Titulo</h1><p class="texto-secundario">@Model.Descripcion</p></div><a class="boton boton-borde" href="/">Volver al panel</a></div>
+<div class="tarjetas-modulos tarjetas-submodulos">@foreach(var tabla in ModulosGestion.TablasDelModulo(Model.Ruta)){<a class="tarjeta-modulo" href="/gestion/@tabla.Ruta"><span class="icono-tarjeta"><svg><use href="#icono-@Model.Icono"/></svg></span><strong>@tabla.Titulo</strong><small>@(tabla.Editable?"Consulta, registro y edición de información.":"Historial de operaciones del sistema.")</small><span class="enlace-tarjeta">Abrir <svg><use href="#icono-flecha"/></svg></span></a>}</div>
+@if(Model.Ruta=="reportes"){<div class="tarjetas-modulos tarjetas-submodulos"><a class="tarjeta-modulo" href="/Inicio/Reportes"><strong>Indicadores generales</strong><small>Órdenes, clientes, compras e inventario.</small></a><a class="tarjeta-modulo" href="/gestion/compras"><strong>Compras registradas</strong><small>Consulta los importes y estados de las compras.</small></a><a class="tarjeta-modulo" href="/gestion/bitacora"><strong>Historial de operaciones</strong><small>Acciones registradas y usuario responsable.</small></a></div>}

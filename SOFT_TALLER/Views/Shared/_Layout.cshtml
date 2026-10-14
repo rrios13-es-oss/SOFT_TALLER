@@ -1,0 +1,56 @@
+@using SOFT_TALLER.Servicios
+@{
+    var ruta = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
+    var tablaActual=CatalogoGestion.Tablas.FirstOrDefault(tabla=>ruta.StartsWith("/gestion/"+tabla.Ruta));
+    bool Abierto(string modulo)=>ruta=="/modulos/"+modulo || tablaActual?.Modulo==modulo;
+    string Activo(string destino) => ruta == destino.ToLowerInvariant() || (destino == "/" && ruta == "/inicio/panel") ? "activo" : "";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>@ViewData["Title"] · TALLER RIOS</title>
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+<link rel="stylesheet" href="~/css/sistema.css" asp-append-version="true"/>
+<link rel="stylesheet" href="~/css/gestion.css" asp-append-version="true"/>
+</head>
+<body>
+<partial name="_Simbolos"/>
+<a class="saltar-contenido" href="#contenido">Ir al contenido</a>
+<div class="fondo-menu" id="fondo-menu" hidden></div>
+<aside class="menu-lateral" id="menu-lateral" aria-label="Navegación principal">
+<a class="marca" href="/"><span class="marca-icono"><svg><use href="#icono-herramienta"/></svg></span><span>TALLER <b>RIOS</b><small>GESTIÓN INTEGRAL</small></span></a>
+<button class="cerrar-menu boton-icono" type="button" aria-label="Cerrar menú"><svg><use href="#icono-cerrar"/></svg></button>
+<nav class="navegacion">
+<p class="etiqueta-menu">GESTIÓN INTEGRAL</p>
+<a class="enlace-panel @Activo("/")" href="/"><svg><use href="#icono-panel"/></svg>Panel general</a>
+@foreach(var modulo in ModulosGestion.Modulos) {
+    var abierto=Abierto(modulo.Ruta);
+    <div class="grupo-modulo">
+    <button type="button" class="enlace-menu cabecera-modulo @(abierto?"activo":"")" aria-expanded="@(abierto?"true":"false")" aria-controls="modulo-@modulo.Ruta"><svg><use href="#icono-@modulo.Icono"/></svg><span>@modulo.Titulo</span><span class="indicador-modulo">⌄</span></button>
+    <div class="submenu-modulo" id="modulo-@modulo.Ruta" hidden="@(!abierto)">
+    <a class="enlace-submodulo" href="/modulos/@modulo.Ruta">Resumen de @modulo.Titulo.ToLower()</a>
+    @foreach(var tabla in ModulosGestion.TablasDelModulo(modulo.Ruta)) { <a class="enlace-submodulo @Activo("/gestion/"+tabla.Ruta)" href="/gestion/@tabla.Ruta">@tabla.Titulo</a> }
+    @if(modulo.Ruta=="reportes") { <a class="enlace-submodulo" href="/Inicio/Reportes">Indicadores generales</a><a class="enlace-submodulo" href="/gestion/compras">Consulta de compras</a><a class="enlace-submodulo" href="/gestion/bitacora">Historial de operaciones</a><a class="enlace-submodulo" href="/Inicio/Asistente">Asistente del taller</a> }
+    </div></div>
+}
+</nav>
+<div class="nota-lateral"><svg><use href="#icono-caja"/></svg><strong>Cada trabajo cuenta.</strong><p>Orden, seguimiento y control para tu taller.</p><span>TALLER RÍOS · DESDE 2020</span></div>
+<div class="pie-lateral"><span class="avatar">TR</span><span>Gestión del taller<small>Panel de operaciones</small></span></div>
+</aside>
+<div class="estructura-pagina">
+<header class="barra-superior">
+<button type="button" class="abrir-menu boton-icono" aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false"><svg><use href="#icono-menu"/></svg></button>
+<form class="buscador-menu" role="search" id="buscador-menu"><svg><use href="#icono-buscar"/></svg><input type="search" id="buscar-modulo" aria-label="Buscar un módulo" placeholder="Buscar un módulo del taller…" autocomplete="off"/><kbd>/</kbd><div id="resultados-busqueda" class="resultados-busqueda" hidden></div></form>
+<div class="contexto-superior"><svg><use href="#icono-calendario"/></svg><span>Administración del taller</span></div>
+@if(User.Identity?.IsAuthenticated==true) { <div class="identidad-superior"><span class="avatar">TR</span><span>@User.Identity.Name<small>Usuario del sistema</small></span><form action="/Acceso/Salir" method="post">@Html.AntiForgeryToken()<button class="boton-salir" type="submit">Salir</button></form></div> }
+else { <a class="identidad-superior" href="/Acceso/Iniciar"><span class="avatar">TR</span><span>Acceso al sistema<small>Administrar el taller</small></span></a> }
+</header>
+<main id="contenido" class="contenido-pagina">@RenderBody()</main>
+<footer class="pie-pagina"><span>Desarrollado por <strong>Rivamar Ríos B.</strong> · © 2026 TALLER RIOS</span><a href="/Inicio/Tecnologias">Tecnologías del proyecto ↗</a></footer>
+</div>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/sistema.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

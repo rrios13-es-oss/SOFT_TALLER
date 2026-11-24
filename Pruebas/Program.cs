@@ -1,0 +1,75 @@
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using System.Security.Claims;
+using System.Text.Encodings.Web;
+using System.Globalization;
+using SOFT_TALLER.Datos;
+using SOFT_TALLER.Modelos;
+using SOFT_TALLER.Servicios;
+using SOFT_TALLER.Controllers;
+
+static void Verificar(bool condicion,string nombre){if(!condicion)throw new Exception(nombre);Console.WriteLine("Correcto: "+nombre);}
+static async Task Rechazar(Func<Task> accion,string nombre){try{await accion();}catch(Exception ex)when(ex is ErrorOperacion or UnauthorizedAccessException){Console.WriteLine("Correcto: rechazo de "+nombre);return;}throw new Exception("Debió rechazarse: "+nombre);}
+
+await using var conexion=new SqliteConnection("Data Source=:memory:");await conexion.OpenAsync();
+var opciones=new DbContextOptionsBuilder<ContextoTaller>().UseSqlite(conexion).Options;
+await using var db=new ContextoTaller(opciones);await db.Database.EnsureCreatedAsync();
+var taller=new Taller{Nombre="Taller de prueba",Direccion="Pruebas aisladas",Telefono=76543210,DocumentoTributario=123};
+var rol=new RolUsuario{Nombre="Administrador"};var rolOperario=new RolUsuario{Nombre="Operario"};db.AddRange(taller,rol,rolOperario);await db.SaveChangesAsync();
+var admin=new UsuarioSistema{Nombre="Pruebas",Correo="pruebas@example.invalid",Estado="Activo",IdentificadorTaller=taller.Identificador,IdentificadorRol=rol.Identificador};admin.ClaveCifrada=new PasswordHasher<UsuarioSistema>().HashPassword(admin,"PruebasAisladas2026");db.Usuarios.Add(admin);await db.SaveChangesAsync();var actorPrueba=admin.Identificador;
+var lector=new UsuarioSistema{Nombre="Operario prueba",Correo="operario@example.invalid",Estado="Activo",IdentificadorTaller=taller.Identificador,IdentificadorRol=rolOperario.Identificador,ClaveCifrada="No se usa para acceso real"};db.Usuarios.Add(lector);
+var cliente=new Cliente{Nombre="Cliente prueba",Apellido="Ríos",Documento=123,Telefono=76543210};var otroCliente=new Cliente{Nombre="Otro cliente",Apellido="Prueba",Documento=456,Telefono=76543211};
+var categoria=new CategoriaServicio{Nombre="Reparación",Descripcion="Prueba",Estado="Activa"};
+db.AddRange(cliente,otroCliente,categoria);await db.SaveChangesAsync();
+var remolque=new Remolque{Placa="PRUEBA1",Marca="Prueba",Color="Gris",IdentificadorCliente=cliente.Identificador};db.Remolques.Add(remolque);await db.SaveChangesAsync();
+var semi=new Semirremolque{Codigo="SEMI-PRUEBA",CapacidadCarga=20,Estado="Disponible",Descripcion="Unidad de prueba",IdentificadorRemolque=remolque.Identificador};
+var s1=new Servicio{Nombre="Soldadura",Descripcion="Prueba",Costo=100.25m,IdentificadorCategoria=categoria.Identificador};var s2=new Servicio{Nombre="Ajuste",Descripcion="Prueba",Costo=50.50m,IdentificadorCategoria=categoria.Identificador};
+var insumo=new Insumo{Nombre="Electrodo",UnidadMedida="Unidad",PrecioUnitario=4.25m};var almacen=new Almacen{Nombre="Principal",Ubicacion="Taller",IdentificadorTaller=taller.Identificador};db.AddRange(semi,s1,s2,insumo,almacen);await db.SaveChangesAsync();
+var op=new ServicioOperaciones(db,new ServicioProformas(db,new GeneradorExcelProforma()));
+await op.ExistenciaAsync(insumo.Identificador,almacen.Identificador,10,2,"Conteo inicial",Guid.NewGuid(),actorPrueba);var stock=await db.Existencias.AsNoTracking().SingleAsync();
+Verificar(stock.CantidadActual==10,"existencia inicial y almacén");
+await Rechazar(()=>op.CrearOrdenAsync(new(){Cliente=otroCliente.Identificador,Remolque=remolque.Identificador},actorPrueba),"unidad de otro cliente");
+var solicitud=new SolicitudOrden{Cliente=cliente.Identificador,Remolque=remolque.Identificador,Semirremolque=semi.Identificador,Observaciones="Revisión de la unidad"};var id=await op.CrearOrdenAsync(solicitud,actorPrueba);
+Verificar(await op.CrearOrdenAsync(solicitud,actorPrueba)==id&&await db.Ordenes.CountAsync()==1,"creación de orden sin duplicados");
+await Rechazar(()=>op.AgregarServicioAsync(id,s1.Identificador,1,null,Guid.NewGuid(),actorPrueba),"servicio en orden en espera");await op.EstadoOrdenAsync(id,"Activa",actorPrueba);
+var codigoServicio=Guid.NewGuid();await op.AgregarServicioAsync(id,s1.Identificador,2,null,codigoServicio,actorPrueba);await op.AgregarServicioAsync(id,s1.Identificador,2,null,codigoServicio,actorPrueba);
+var servicioActual=await db.Servicios.SingleAsync(s=>s.Identificador==s1.Identificador);servicioActual.Costo=999m;await db.SaveChangesAsync();
+await op.AgregarServicioAsync(id,s2.Identificador,3,null,Guid.NewGuid(),actorPrueba);
+Verificar((await db.Ordenes.AsNoTracking().SingleAsync(o=>o.Identificador==id)).Total==352m&&await db.DetallesOrdenes.CountAsync()==2,"varios servicios y total calculado");
+Verificar((await db.DetallesOrdenes.AsNoTracking().FirstAsync(d=>d.IdentificadorServicio==s1.Identificador)).PrecioPactado==100.25m,"precio pactado conservado al cambiar el catálogo");
+var codigoConsumo=Guid.NewGuid();await op.ConsumirAsync(id,stock.Identificador,3.25m,codigoConsumo,actorPrueba);await op.ConsumirAsync(id,stock.Identificador,3.25m,codigoConsumo,actorPrueba);
+Verificar((await db.Existencias.AsNoTracking().SingleAsync()).CantidadActual==6.75m,"descuento e idempotencia del consumo");
+var movimientosAntes=await db.Movimientos.CountAsync();await Rechazar(()=>op.ConsumirAsync(id,stock.Identificador,7,Guid.NewGuid(),actorPrueba),"stock insuficiente");
+Verificar((await db.Existencias.AsNoTracking().SingleAsync()).CantidadActual==6.75m&&await db.Movimientos.CountAsync()==movimientosAntes,"rollback de consumo rechazado");
+var consumo=await db.Movimientos.AsNoTracking().SingleAsync(m=>m.CodigoOperacion==codigoConsumo);await op.RevertirConsumoAsync(id,consumo.Identificador,"Material no utilizado",actorPrueba);await op.RevertirConsumoAsync(id,consumo.Identificador,"Reenvío",actorPrueba);
+Verificar((await db.Existencias.AsNoTracking().SingleAsync()).CantidadActual==10,"devolución con historial sin duplicados");await op.ConsumirAsync(id,stock.Identificador,2,Guid.NewGuid(),actorPrueba);
+var compra=await op.CrearCompraAsync("Compra","Electrodos",ServicioOperaciones.Ahora,1,Guid.NewGuid(),actorPrueba);var codigoDetalle=Guid.NewGuid();await op.DetalleCompraAsync(compra,insumo.Identificador,almacen.Identificador,"",5,4.25m,codigoDetalle,actorPrueba);await op.DetalleCompraAsync(compra,insumo.Identificador,almacen.Identificador,"",5,4.25m,codigoDetalle,actorPrueba);await op.ConfirmarCompraAsync(compra,actorPrueba);await op.ConfirmarCompraAsync(compra,actorPrueba);
+Verificar((await db.Existencias.AsNoTracking().SingleAsync()).CantidadActual==13&&(await db.Compras.AsNoTracking().SingleAsync(c=>c.Identificador==compra)).Total==21.25m,"compra con entrada de stock una sola vez");
+var gasto=await op.CrearCompraAsync("Gasto","Electricidad",ServicioOperaciones.Ahora,2,Guid.NewGuid(),actorPrueba);await op.DetalleCompraAsync(gasto,null,null,"Pago de energía",1,15.5m,Guid.NewGuid(),actorPrueba);await op.ConfirmarCompraAsync(gasto,actorPrueba);
+Verificar((await db.Existencias.AsNoTracking().SingleAsync()).CantidadActual==13,"gasto sin modificar existencias");
+var codigoCobro=Guid.NewGuid();await op.CobrarAsync(id,52.5m,"Efectivo","Primer abono",codigoCobro,actorPrueba);await op.CobrarAsync(id,52.5m,"Efectivo","Reenvío",codigoCobro,actorPrueba);await op.CobrarAsync(id,100,"QR","Segundo abono",Guid.NewGuid(),actorPrueba);
+await Rechazar(()=>op.CobrarAsync(id,300,"Efectivo","",Guid.NewGuid(),actorPrueba),"abono mayor al saldo");
+await op.EstadoOrdenAsync(id,"Terminada",actorPrueba);await Rechazar(()=>op.ConsumirAsync(id,stock.Identificador,1,Guid.NewGuid(),actorPrueba),"consumo en orden terminada");await Rechazar(()=>op.AgregarServicioAsync(id,s2.Identificador,1,null,Guid.NewGuid(),actorPrueba),"servicio en orden terminada");
+var reporte=await op.IndicadoresAsync(new(),actorPrueba);Verificar(reporte.TotalOrdenes==1&&reporte.Terminadas==1&&reporte.Ingresos==152.5m&&reporte.Egresos==36.75m&&reporte.Neto==115.75m&&reporte.Pendiente==199.5m,"cartera por dinero cobrado, egresos y saldo pendiente");
+var abono=await db.Cobros.AsNoTracking().SingleAsync(c=>c.CodigoOperacion==codigoCobro);await op.AnularCobroAsync(id,abono.Identificador,"Corrección de abono",actorPrueba);reporte=await op.IndicadoresAsync(new(),actorPrueba);Verificar(reporte.Ingresos==100&&reporte.Pendiente==252,"anulación de abono conserva historial y actualiza saldo");
+await Rechazar(()=>op.CrearOrdenAsync(new(){Cliente=cliente.Identificador},lector.Identificador),"registro sin permisos");
+var matriz=await op.PermisosAsync(rolOperario.Identificador,actorPrueba);foreach(var f in matriz.Filas){f.Mostrar=f.Funcion=="OrdenDeTrab";f.Guardar=f.Funcion=="OrdenDeTrab";f.Modificar=f.Funcion=="OrdenDeTrab";}
+await op.GuardarPermisosAsync(matriz,actorPrueba);var segunda=await op.CrearOrdenAsync(new(){Cliente=cliente.Identificador,Observaciones="Registrada por operario"},lector.Identificador);await op.EstadoOrdenAsync(segunda,"Activa",lector.Identificador);
+await Rechazar(()=>op.CobrarAsync(id,1,"Efectivo","",Guid.NewGuid(),lector.Identificador),"cobro sin permiso");await Rechazar(()=>op.ConsumirAsync(segunda,stock.Identificador,1,Guid.NewGuid(),lector.Identificador),"consumo sin permiso específico");
+await op.ConsumirAsync(segunda,stock.Identificador,13,Guid.NewGuid(),actorPrueba);await Rechazar(()=>op.AnularCompraAsync(compra,"Devolución",actorPrueba),"anular compra con stock consumido");
+Verificar((await db.Existencias.AsNoTracking().SingleAsync()).CantidadActual==0&&(await db.Compras.AsNoTracking().SingleAsync(c=>c.Identificador==compra)).Estado=="Confirmada","anulación rechazada no altera compra ni stock");
+var filtroUsuario=await op.IndicadoresAsync(new(){Usuario=lector.Identificador},actorPrueba);Verificar(filtroUsuario.TotalOrdenes==1&&filtroUsuario.Activas==1&&filtroUsuario.Ingresos==0,"filtro por usuario");
+var segundoCobro=await db.Cobros.SingleAsync(c=>!c.Anulado);segundoCobro.Fecha=ServicioOperaciones.Ahora.Date.AddHours(23).AddMinutes(59);await db.SaveChangesAsync();
+var filtroFecha=await op.IndicadoresAsync(new(){Desde=ServicioOperaciones.Ahora.Date,Hasta=ServicioOperaciones.Ahora.Date},actorPrueba);Verificar(filtroFecha.Ingresos==100,"filtro hasta incluye el día completo");
+await Rechazar(()=>op.IndicadoresAsync(new(){Desde=ServicioOperaciones.Ahora.Date.AddDays(1),Hasta=ServicioOperaciones.Ahora.Date},actorPrueba),"intervalo de fechas invertido");
+Verificar(await db.Bitacora.CountAsync()>20,"bitácora de las operaciones");
+var gestion=new ServicioGestion(db);var errores=await gestion.GuardarAsync(CatalogoGestion.Buscar("existencias")!,stock.Identificador,[],null,actorPrueba);Verificar(errores.Count>0,"bloqueo del formulario genérico que omitiría movimientos");
+Console.WriteLine("TODAS LAS PRUEBAS DE NEGOCIO CORRECTAS. Las escrituras solo ocurrieron en SQLite en memoria.");
+
+await PruebasProforma.Ejecutar(db,op,actorPrueba,cliente,s1,s2);

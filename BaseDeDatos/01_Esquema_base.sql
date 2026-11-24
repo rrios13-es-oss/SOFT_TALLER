@@ -2,11 +2,11 @@
 
 -- Exclusivamente para una instalación vacía. No es una migración de la siguiente versión.
 
-IF DB_ID(N'TALLER_RIOS') IS NULL EXEC(N'CREATE DATABASE [TALLER_RIOS]');
+IF DB_ID(N'TALLER_RIOS_RESPALDO') IS NULL EXEC(N'CREATE DATABASE [TALLER_RIOS_RESPALDO]');
 
 GO
 
-USE [TALLER_RIOS];
+USE [TALLER_RIOS_RESPALDO];
 
 GO
 

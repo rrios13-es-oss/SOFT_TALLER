@@ -8,6 +8,7 @@ using SOFT_TALLER.Modelos;
 
 namespace SOFT_TALLER.Servicios;
 public class ServicioGestion(ContextoTaller contexto) {
+    public int? UltimoIdentificadorGuardado {get;private set;}
     private async Task<List<object[]>> ConsultarTipado<T>(DefinicionTabla tabla) where T:class {
         var parametro=Expression.Parameter(typeof(T),"registro");
         var campos=new[]{"Identificador"}.Concat(tabla.Campos.Select(campo=>campo.Propiedad));
@@ -50,6 +51,7 @@ public class ServicioGestion(ContextoTaller contexto) {
     }
     public async Task<List<string>> GuardarAsync(DefinicionTabla tabla,int identificador,Dictionary<string,string> valores,string? clave,int responsable) {
         var errores=new List<string>();
+        if(new[]{"ordenes","detalles-ordenes","compras","detalles-compras","existencias"}.Contains(tabla.Ruta)) return ["Utiliza la ficha de la orden, compra o insumo para esta operación."];
         if(!tabla.Editable || !await PuedeAsync(responsable,tabla,true,identificador==0)) return ["No tienes permiso para guardar estos datos."];
         await using var transaccion=await contexto.Database.BeginTransactionAsync();
         var registro=identificador==0?Activator.CreateInstance(tabla.Tipo)!:await contexto.FindAsync(tabla.Tipo,identificador);
@@ -74,6 +76,8 @@ public class ServicioGestion(ContextoTaller contexto) {
             if(valor is not null && campo.Referencia is not null && await contexto.FindAsync(CatalogoGestion.Buscar(campo.Referencia)!.Tipo,valor) is null) errores.Add($"La referencia de {campo.Etiqueta} no existe.");
             if(valor is not null || !campo.Obligatorio) propiedad.SetValue(registro,valor);
         }
+        if(registro is FuncionSistema funcion&&await contexto.Funciones.AnyAsync(f=>f.Nombre==funcion.Nombre&&f.Identificador!=identificador))errores.Add("Ya existe esa función del sistema.");
+        if(registro is CategoriaServicio categoria&&!new[]{"Activa","Inactiva","Activo","Inactivo"}.Contains(categoria.Estado))errores.Add("Selecciona un estado válido para la categoría.");
         if(registro is UsuarioSistema usuario) {
             if(!new[]{"Activo","Inactivo"}.Contains(usuario.Estado)) errores.Add("Selecciona Activo o Inactivo para el usuario.");
             if(identificador==0&&string.IsNullOrEmpty(clave)) errores.Add("Escribe una contraseña para el usuario nuevo.");
@@ -91,6 +95,7 @@ public class ServicioGestion(ContextoTaller contexto) {
         if(identificador==0) contexto.Add(registro);
         try {
             await contexto.SaveChangesAsync();
+            UltimoIdentificadorGuardado=(int)tabla.Tipo.GetProperty("Identificador")!.GetValue(registro)!;
             if(registro is DetalleCompra compra) {
                 foreach(var codigoCompra in new[]{compraAnterior,compra.IdentificadorCompra}.Where(codigo=>codigo>0).Distinct()) {
                     var total=await contexto.DetallesCompras.Where(detalle=>detalle.IdentificadorCompra==codigoCompra).SumAsync(detalle=>(decimal?)detalle.Subtotal)??0;
@@ -109,5 +114,5 @@ public class ServicioGestion(ContextoTaller contexto) {
         } catch(DbUpdateException) { return ["No se pudo guardar. Revisa los valores y las relaciones del registro."]; }
         return [];
     }
-    private static decimal Limite(int digitos) { if(digitos>=29) return decimal.MaxValue; decimal limite=1; for(int indice=0;indice<digitos;indice++) limite*=10; return limite; }
+    private static decimal Limite(int digitos) { if(digitos>=29)return decimal.MaxValue; decimal limite=1;for(var indice=0;indice<digitos;indice++)limite*=10;return limite; }
 }

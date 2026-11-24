@@ -21,6 +21,9 @@ public class ContextoTaller(DbContextOptions<ContextoTaller> opciones) : DbConte
     public DbSet<Taller> Talleres => Set<Taller>();
     public DbSet<Trabajador> Trabajadores => Set<Trabajador>();
     public DbSet<UsuarioSistema> Usuarios => Set<UsuarioSistema>();
+    public DbSet<MovimientoInsumo> Movimientos => Set<MovimientoInsumo>();
+    public DbSet<CobroOrden> Cobros => Set<CobroOrden>();
+    public DbSet<ProformaOrden> Proformas => Set<ProformaOrden>();
     protected override void OnModelCreating(ModelBuilder modelo) {
         modelo.Entity<Almacen>().HasOne(entidad=>entidad.Taller).WithMany().HasForeignKey(entidad=>entidad.IdentificadorTaller).OnDelete(DeleteBehavior.NoAction);
         modelo.Entity<EntradaBitacora>().HasOne(entidad=>entidad.Usuario).WithMany().HasForeignKey(entidad=>entidad.IdentificadorUsuario).OnDelete(DeleteBehavior.NoAction);
@@ -41,6 +44,36 @@ public class ContextoTaller(DbContextOptions<ContextoTaller> opciones) : DbConte
         modelo.Entity<Trabajador>().HasOne(entidad=>entidad.Taller).WithMany().HasForeignKey(entidad=>entidad.IdentificadorTaller).OnDelete(DeleteBehavior.NoAction);
         modelo.Entity<UsuarioSistema>().HasOne(entidad=>entidad.Taller).WithMany().HasForeignKey(entidad=>entidad.IdentificadorTaller).OnDelete(DeleteBehavior.NoAction);
         modelo.Entity<UsuarioSistema>().HasOne(entidad=>entidad.Rol).WithMany().HasForeignKey(entidad=>entidad.IdentificadorRol).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<OrdenTrabajo>().HasOne(e=>e.Remolque).WithMany().HasForeignKey(e=>e.IdentificadorRemolque).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<OrdenTrabajo>().HasOne(e=>e.Semirremolque).WithMany().HasForeignKey(e=>e.IdentificadorSemirremolque).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<OrdenTrabajo>().HasOne(e=>e.UsuarioRegistro).WithMany().HasForeignKey(e=>e.IdentificadorUsuarioRegistro).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<Compra>().HasOne(e=>e.UsuarioRegistro).WithMany().HasForeignKey(e=>e.IdentificadorUsuarioRegistro).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<DetalleCompra>().HasOne(e=>e.Almacen).WithMany().HasForeignKey(e=>e.IdentificadorAlmacen).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<MovimientoInsumo>().HasOne(e=>e.Existencia).WithMany().HasForeignKey(e=>e.IdentificadorExistencia).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<MovimientoInsumo>().HasOne(e=>e.Orden).WithMany().HasForeignKey(e=>e.IdentificadorOrden).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<MovimientoInsumo>().HasOne(e=>e.DetalleCompra).WithMany().HasForeignKey(e=>e.IdentificadorDetalleCompra).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<MovimientoInsumo>().HasOne(e=>e.Usuario).WithMany().HasForeignKey(e=>e.IdentificadorUsuario).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<CobroOrden>().HasOne(e=>e.Orden).WithMany().HasForeignKey(e=>e.IdentificadorOrden).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<CobroOrden>().HasOne(e=>e.Usuario).WithMany().HasForeignKey(e=>e.IdentificadorUsuario).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<Existencia>().HasIndex(e=>new{e.IdentificadorAlmacen,e.IdentificadorInsumo}).IsUnique();
+        modelo.Entity<PermisoRol>().HasIndex(e=>new{e.IdentificadorRol,e.IdentificadorFuncion}).IsUnique();
+        modelo.Entity<MovimientoInsumo>().HasIndex(e=>e.CodigoOperacion).IsUnique();
+        modelo.Entity<MovimientoInsumo>().HasOne<MovimientoInsumo>().WithMany().HasForeignKey(e=>e.IdentificadorReversion).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<MovimientoInsumo>().HasIndex(e=>e.IdentificadorReversion).IsUnique().HasFilter("[MovimientoOrigen_ID] IS NOT NULL");
+        modelo.Entity<CobroOrden>().HasIndex(e=>e.CodigoOperacion).IsUnique();
+        modelo.Entity<DetalleOrden>().HasIndex(e=>e.CodigoOperacion).IsUnique();
+        modelo.Entity<DetalleCompra>().HasIndex(e=>e.CodigoOperacion).IsUnique();
+        modelo.Entity<OrdenTrabajo>().HasIndex(e=>e.CodigoOperacion).IsUnique();
+        modelo.Entity<Compra>().HasIndex(e=>e.CodigoOperacion).IsUnique();
         foreach(var entidad in modelo.Model.GetEntityTypes()) foreach(var campo in entidad.GetProperties()) if(campo.ClrType==typeof(string)) campo.SetIsUnicode(false);
+        modelo.Entity<ProformaOrden>().HasOne(p=>p.Orden).WithMany().HasForeignKey(p=>p.IdentificadorOrden).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<ProformaOrden>().HasOne(p=>p.Usuario).WithMany().HasForeignKey(p=>p.IdentificadorUsuario).OnDelete(DeleteBehavior.NoAction);
+        modelo.Entity<ProformaOrden>().HasIndex(p=>p.IdentificadorOrden).IsUnique();
+        modelo.Entity<ProformaOrden>().Property(p=>p.DatosJson).IsUnicode(true);
+        if(Database.IsSqlServer()) {
+            modelo.Entity<ProformaOrden>().Property(p=>p.DatosJson).HasColumnType("nvarchar(max)");
+            modelo.Entity<ProformaOrden>().Property(p=>p.ArchivoExcel).HasColumnType("varbinary(max)");
+            modelo.Entity<ProformaOrden>().Property(p=>p.LogoPng).HasColumnType("varbinary(max)");
+        }
     }
 }

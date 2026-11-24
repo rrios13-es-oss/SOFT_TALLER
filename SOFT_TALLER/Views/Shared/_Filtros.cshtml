@@ -1,0 +1,8 @@
+@model FiltroReporte
+@{var usuarios=ViewData["Usuarios"] as List<OpcionRegistro>??[];}
+<form method="get" class="filtros-reporte" aria-label="Filtros por fecha y usuario">
+<label>Desde<input type="date" name="Desde" value="@Model.Desde?.ToString("yyyy-MM-dd")"/></label>
+<label>Hasta<input type="date" name="Hasta" value="@Model.Hasta?.ToString("yyyy-MM-dd")"/></label>
+<label>Usuario<select name="Usuario"><option value="">Todos los usuarios</option>@foreach(var usuario in usuarios){<option value="@usuario.Identificador" selected="@(Model.Usuario==usuario.Identificador)">@usuario.Texto</option>}</select></label>
+<button class="boton boton-principal" type="submit">Aplicar filtros</button><a class="boton boton-borde" href="@Context.Request.Path">Limpiar</a>
+</form>

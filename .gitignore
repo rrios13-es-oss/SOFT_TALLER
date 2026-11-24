@@ -11,3 +11,10 @@
 .env
 .env.*
 appsettings.Local.json
+
+**/outputs/
+**/Documentacion/Integracion_respaldo/
+**/appsettings.*.local.json
+**/secrets.json
+*.zip
+*.log

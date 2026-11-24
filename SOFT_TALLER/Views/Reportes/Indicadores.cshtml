@@ -1,0 +1,6 @@
+@model IndicadoresTaller
+@{ViewData["Title"]="Indicador general";ViewData["Usuarios"]=Model.Usuarios;}
+<div class="encabezado-pagina"><div><span class="sobretitulo">REPORTES</span><h1>Indicador general</h1><p class="texto-secundario">Órdenes del período y movimientos económicos registrados.</p></div><a href="/" class="boton boton-borde">Volver al panel general</a></div>
+<partial name="_Filtros" model="Model.Filtro"/><partial name="_Indicadores" model="Model"/>
+<p class="nota-operacion">Las órdenes se filtran por fecha de creación y usuario de registro. Los ingresos y egresos, por fecha y usuario de cada movimiento de dinero.</p>
+<section class="tarjeta tabla-adaptable"><table class="tabla-sistema"><thead><tr><th>Orden</th><th>Cliente</th><th>Fecha</th><th>Usuario de registro</th><th>Estado</th><th>Total</th><th></th></tr></thead><tbody>@foreach(var o in Model.Ordenes){<tr><td>OT-@o.Identificador.ToString("0000")</td><td>@o.Cliente?.Nombre @o.Cliente?.Apellido</td><td>@o.Fecha.ToString("dd/MM/yyyy")</td><td>@(o.UsuarioRegistro?.Nombre??"Registro anterior")</td><td>@o.Estado</td><td>Bs @o.Total.ToString("N2")</td><td><a href="/operaciones/ordenes/@o.Identificador">Abrir orden</a></td></tr>}@if(Model.Ordenes.Count==0){<tr><td colspan="7" class="vacio-tabla">No hay órdenes para el período y usuario seleccionados.</td></tr>}</tbody></table></section>

@@ -1,0 +1,3 @@
+@model IndicadoresTaller
+@{var datos=new[]{("Órdenes en espera",Model.EnEspera.ToString()),("Órdenes activas",Model.Activas.ToString()),("Órdenes terminadas",Model.Terminadas.ToString()),("Usuarios activos",Model.UsuariosActivos.ToString()),("Total de órdenes",Model.TotalOrdenes.ToString()),("Ingresos cobrados",$"Bs {Model.Ingresos:N2}"),("Compras y gastos pagados",$"Bs {Model.Egresos:N2}"),("Saldo neto",$"Bs {Model.Neto:N2}")};}
+<div class="indices-generales">@foreach(var dato in datos){<article class="indice-general"><span>@dato.Item1</span><strong>@dato.Item2</strong></article>}</div>

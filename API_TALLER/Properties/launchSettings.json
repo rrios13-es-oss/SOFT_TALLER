@@ -4,7 +4,7 @@
     "ApiTaller": {
       "commandName": "Project",
       "launchBrowser": false,
-      "applicationUrl": "http://127.0.0.1:5013",
+      "applicationUrl": "http://127.0.0.1:5023",
       "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
     }
   }

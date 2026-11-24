@@ -11,6 +11,7 @@ public class ModeloConsultaGestion {
     public bool HayMas {get;set;}
 }
 public class ModeloFormularioGestion {
+    public string? Regresar {get;set;}
     public required DefinicionTabla Tabla {get;set;}
     public int Identificador {get;set;}
     public Dictionary<string,string> Valores {get;set;}=[];

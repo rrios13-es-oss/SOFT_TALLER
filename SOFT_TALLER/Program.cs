@@ -9,21 +9,24 @@ using Yarp.ReverseProxy.Configuration;
 var constructor = WebApplication.CreateBuilder(args);
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("es-BO");
 CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("es-BO");
-constructor.Services.AddControllersWithViews();
+constructor.Services.AddControllersWithViews(opciones=>{opciones.ModelBinderProviders.Insert(0,new ProveedorDecimal());opciones.Filters.Add<SOFT_TALLER.Controllers.FiltroOperaciones>();});
 constructor.Services.AddAntiforgery(opciones => opciones.HeaderName = "X-Verificacion");
 constructor.Services.AddDbContext<ContextoTaller>(opciones => opciones.UseSqlServer(
     constructor.Configuration.GetConnectionString("TallerRios"), servidor => servidor.CommandTimeout(15)));
 constructor.Services.AddScoped<ServicioPanel>();
 constructor.Services.AddScoped<ServicioGestion>();
+constructor.Services.AddScoped<ServicioOperaciones>();
+constructor.Services.AddSingleton<GeneradorExcelProforma>();
+constructor.Services.AddScoped<ServicioProformas>();
 constructor.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(opciones=>{
     opciones.LoginPath="/Acceso/Iniciar";opciones.AccessDeniedPath="/Acceso/Denegado";
-    opciones.Cookie.Name="TallerRios.Acceso";opciones.Cookie.HttpOnly=true;
+    opciones.Cookie.Name="TallerRios.Respaldo";opciones.Cookie.HttpOnly=true;
     opciones.Cookie.SameSite=SameSiteMode.Lax;opciones.ExpireTimeSpan=TimeSpan.FromHours(8);
 });
 constructor.Services.AddReverseProxy().LoadFromMemory(
     [new RouteConfig { RouteId = "asistente", ClusterId = "api-taller", Match = new RouteMatch { Path = "/api/asistente/{**ruta}" } }],
     [new ClusterConfig { ClusterId = "api-taller", Destinations = new Dictionary<string, DestinationConfig> {
-        ["servicio-local"] = new() { Address = constructor.Configuration["ApiTaller:Direccion"] ?? "http://127.0.0.1:5013/" }
+        ["servicio-local"] = new() { Address = constructor.Configuration["ApiTaller:Direccion"] ?? "http://127.0.0.1:5023/" }
     } }]);
 
 var aplicacion = constructor.Build();

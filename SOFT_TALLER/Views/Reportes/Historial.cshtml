@@ -1,0 +1,4 @@
+@model List<EntradaBitacora>
+@{ViewData["Title"]="Historial de operaciones";var filtro=(FiltroReporte)ViewData["Filtro"]!;}
+<div class="encabezado-pagina"><div><span class="sobretitulo">ADMINISTRACIÓN Y REPORTES</span><h1>Historial de operaciones</h1><p class="texto-secundario">Bitácora de registros, servicios, consumos, pagos y cambios del sistema.</p></div><a class="boton boton-borde" href="/">Volver al panel general</a></div>
+<partial name="_Filtros" model="filtro"/><section class="tarjeta tabla-adaptable"><table class="tabla-sistema"><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Descripción</th></tr></thead><tbody>@foreach(var h in Model){<tr><td>@h.Fecha.ToString("dd/MM/yyyy HH:mm")</td><td>@h.Usuario?.Nombre</td><td>@h.Accion</td><td>@h.Descripcion</td></tr>}@if(Model.Count==0){<tr><td colspan="4" class="vacio-tabla">No hay operaciones con estos filtros.</td></tr>}</tbody></table></section>

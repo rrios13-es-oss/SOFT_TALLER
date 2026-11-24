@@ -11,7 +11,7 @@ public class ProformaOrden {
     [Column("Usuario_ID_Usuario")] public int IdentificadorUsuario {get;set;}
     public UsuarioSistema? Usuario {get;set;}
     public DateTime FechaEmision {get;set;}
-    public int VersionFormato {get;set;}=1;
+    public int VersionFormato {get;set;}=2;
     public string DatosJson {get;set;}="";
     public byte[] ArchivoExcel {get;set;}=[];
     public byte[] LogoPng {get;set;}=[];

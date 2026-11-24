@@ -6,7 +6,7 @@ Implementación del 24 de noviembre de 2026. El diseño corresponde a la propues
 
 Al terminar una orden activa, `ServicioOperaciones.EstadoOrdenAsync` valida sus servicios y llama a `ServicioProformas.GuardarCierreAsync` dentro de la transacción de cierre. Se consultan los datos relacionados, los servicios vigentes y los cobros no anulados. Se conserva una copia de esos datos en JSON, el logo, el archivo Excel y su SHA-256 en `ProformaOrden`. Un fallo de generación o guardado revierte toda la operación.
 
-La relación única por orden impide duplicados. Una proforma ya emitida se consulta y descarga sin regenerarla. Los cambios posteriores a servicios del catálogo, cliente, taller o abonos no alteran ese documento. La cartera mantiene los cobros actuales; el documento muestra el estado económico en su fecha de emisión.
+La relación única por orden impide duplicados. Los cambios posteriores a servicios del catálogo, cliente, taller o abonos no alteran los datos ni el archivo original guardado. La cartera mantiene los cobros actuales; el documento muestra el estado económico en su fecha de emisión. Para archivos anteriores a la versión de formato 2, la descarga aplica el marco a una copia en memoria, sin sustituir el original ni su SHA-256 en SQL.
 
 Las órdenes antiguas ya terminadas tienen un botón para emitir su primera proforma con los datos disponibles en ese momento. No se atribuye esa captura al cierre histórico: la vista la identifica como emisión posterior.
 
@@ -39,3 +39,9 @@ La emisión no suma nuevamente los insumos de inventario al total de los servici
 El paquete requiere una impresora o un controlador compatible con A2 para respetar las medidas. Los cambios externos realizados sobre una copia descargada del Excel no actualizan SQL ni reemplazan el documento guardado. La exportación incluye observaciones normalizadas a un párrafo para mantener la legibilidad del formato.
 
 Referencia de la biblioteca: <https://docs.closedxml.io/en/latest/>.
+
+## Margen de la proforma
+
+Actualización del 24 de noviembre de 2026: marco fino azul `#5a7fa8` alrededor del documento, separado del contenido. La vista web sitúa el marco a 6 mm del borde de la media hoja. En Excel se enmarca `A1:Z48`, con área de impresión `A1:Z96` y márgenes de 0,4 pulgadas; se conserva A2 vertical y la mitad inferior libre.
+
+Las nuevas proformas usan `VersionFormato = 2`. Las anteriores reciben el mismo marco al descargar una copia, conservando su contenido, fórmulas, logo y original almacenado. No se requiere una migración de SQL ni se modifican importes, cobros o estados de órdenes. Se verificaron el marco, el formato de papel y la conservación de valores y fórmulas, además de revisar la vista en navegador con datos de prueba.

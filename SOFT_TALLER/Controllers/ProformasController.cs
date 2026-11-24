@@ -18,7 +18,7 @@ public class ProformasController(ContextoTaller db,ServicioOperaciones operacion
     [HttpGet("")]
     public async Task<IActionResult> Ver(int id) {await Permitir();var documento=await Leer(id);return documento is null?NotFound("Esta orden todavía no tiene proforma guardada."):View(ServicioProformas.Leer(documento));}
     [HttpGet("excel")]
-    public async Task<IActionResult> Excel(int id) {await Permitir();var documento=await Leer(id);if(documento is null)return NotFound();return File(documento.ArchivoExcel,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",$"Proforma_PR-{id:000000}_OT-{id:0000}.xlsx");}
+    public async Task<IActionResult> Excel(int id) {await Permitir();var documento=await Leer(id);if(documento is null)return NotFound();var archivo=documento.VersionFormato>=2?documento.ArchivoExcel:GeneradorExcelProforma.CopiaConMargen(documento.ArchivoExcel);return File(archivo,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",$"Proforma_PR-{id:000000}_OT-{id:0000}.xlsx");}
     [HttpGet("logo")]
     public async Task<IActionResult> Logo(int id) {await Permitir();var documento=await Leer(id);return documento is null?NotFound():File(documento.LogoPng,"image/png");}
     // Permite emitir por primera vez órdenes que ya estaban terminadas antes de esta actualización.

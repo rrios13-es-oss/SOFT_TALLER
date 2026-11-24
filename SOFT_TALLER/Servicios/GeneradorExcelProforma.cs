@@ -21,12 +21,12 @@ public class GeneradorExcelProforma {
         var hoja=libro.Worksheets.Add(totalPaginas==1?"Proforma":$"Proforma {pagina}");
         var azul=XLColor.FromHtml("#2d3550");var acento=XLColor.FromHtml("#5a7fa8");var gris=XLColor.FromHtml("#f0f2f5");var secundario=XLColor.FromHtml("#58657a");var borde=XLColor.FromHtml("#dde3ec");
         hoja.ShowGridLines=false;
-        hoja.Range("A1:Z94").Style.Font.FontName="Segoe UI";
-        hoja.Range("A1:Z94").Style.Font.FontSize=12;
-        hoja.Range("A1:Z94").Style.Font.FontColor=azul;
-        hoja.Range("A1:Z94").Style.Alignment.Vertical=XLAlignmentVerticalValues.Center;
+        hoja.Range("A1:Z96").Style.Font.FontName="Segoe UI";
+        hoja.Range("A1:Z96").Style.Font.FontSize=12;
+        hoja.Range("A1:Z96").Style.Font.FontColor=azul;
+        hoja.Range("A1:Z96").Style.Alignment.Vertical=XLAlignmentVerticalValues.Center;
         hoja.Columns(1,26).Width=8.12;
-        hoja.Rows(1,94).Height=17.3;
+        hoja.Rows(1,96).Height=17.3;
         void Texto(string rango,string texto,double tamano=12,bool negrita=false,XLColor? color=null) {
             var r=hoja.Range(rango);r.Merge();r.FirstCell().Value=texto;
             r.Style.Font.FontSize=tamano;r.Style.Font.Bold=negrita;r.Style.Font.FontColor=color??azul;r.Style.Alignment.WrapText=true;
@@ -76,12 +76,34 @@ public class GeneradorExcelProforma {
         Texto("B46:H46","Responsable del taller",10,false,secundario);Texto("T46:Y46","Cliente / conformidad",10,false,secundario);
         Texto("A47:R47",datos.EmitidaPosteriormente?"Emitida después del cierre con los datos disponibles al emitir.":"TALLER RIOS · Copia de los datos al finalizar la orden",9,false,acento);
         Texto("T47:Z47",$"Página {pagina} de {totalPaginas} · Mitad A2",9,false,acento);
+        AplicarMargen(hoja);
         hoja.PageSetup.PaperSize=(XLPaperSize)66; // A2 (420 × 594 mm), código de papel de Excel.
         hoja.PageSetup.PageOrientation=XLPageOrientation.Portrait;
-        hoja.PageSetup.Margins.Top=.25;hoja.PageSetup.Margins.Bottom=.25;hoja.PageSetup.Margins.Left=.25;hoja.PageSetup.Margins.Right=.25;
+        hoja.PageSetup.Margins.Top=.4;hoja.PageSetup.Margins.Bottom=.4;hoja.PageSetup.Margins.Left=.4;hoja.PageSetup.Margins.Right=.4;
         hoja.PageSetup.Margins.Header=0;hoja.PageSetup.Margins.Footer=0;
-        hoja.PageSetup.PrintAreas.Add("A1:Z94"); // La segunda mitad queda vacía para corte/archivo.
+        hoja.PageSetup.PrintAreas.Clear();
+        hoja.PageSetup.PrintAreas.Add("A1:Z96"); // La segunda mitad queda vacía para corte/archivo.
         hoja.PageSetup.FitToPages(1,1);
         hoja.PageSetup.ShowGridlines=false;
     }
+
+    private static void AplicarMargen(IXLWorksheet hoja) {
+        var marco=hoja.Range("A1:Z48");
+        marco.Style.Border.OutsideBorder=XLBorderStyleValues.Thin;
+        marco.Style.Border.OutsideBorderColor=XLColor.FromHtml("#5a7fa8");
+        marco.Style.Alignment.Indent=1;
+        hoja.Rows(1,96).Height=17.3;
+        hoja.PageSetup.Margins.Top=.4;hoja.PageSetup.Margins.Bottom=.4;
+        hoja.PageSetup.Margins.Left=.4;hoja.PageSetup.Margins.Right=.4;
+        hoja.PageSetup.PrintAreas.Clear();hoja.PageSetup.PrintAreas.Add("A1:Z96");
+        hoja.PageSetup.FitToPages(1,1);
+    }
+
+    // Cambia únicamente el aspecto de una copia descargable; el archivo emitido no se modifica.
+    public static byte[] CopiaConMargen(byte[] archivo) {
+        using var libro=new XLWorkbook(new MemoryStream(archivo));
+        foreach(var hoja in libro.Worksheets)AplicarMargen(hoja);
+        using var salida=new MemoryStream();libro.SaveAs(salida);return salida.ToArray();
+    }
+
 }

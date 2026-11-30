@@ -1,8 +1,8 @@
 @model DatosProforma
-@{Layout=null;var grupos=Model.Servicios.Chunk(4).ToList();}
+@{Layout=null;var grupos=Model.Servicios.Chunk(1).ToList();}
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Proforma @Model.Numero · TALLER RIOS</title><link rel="stylesheet" href="~/css/proforma.css" asp-append-version="true"/></head>
-<body><header class="barra-proforma"><div><strong>Proforma @Model.Numero</strong><span>Guardada el @Model.FechaEmision.ToString("dd/MM/yyyy HH:mm"). @Model.NotaCobros</span></div><nav><a href="/operaciones/ordenes/@Model.Orden">Volver a la orden</a><a href="/operaciones/ordenes/@Model.Orden/proforma/excel">Descargar Excel</a><button id="imprimir-proforma" type="button">Imprimir proforma</button></nav><p>Formato: mitad superior de A2 (42 × 29,7 cm). Imprime en A2, vertical y a tamaño real; también puedes guardar como PDF desde el diálogo de impresión.</p></header>
+<body><header class="barra-proforma"><div><strong>Proforma @Model.Numero</strong><span>Guardada el @Model.FechaEmision.ToString("dd/MM/yyyy HH:mm"). @Model.NotaCobros</span></div><nav><a href="/operaciones/ordenes/@Model.Orden">Volver a la orden</a><a href="/operaciones/ordenes/@Model.Orden/proforma/excel">Descargar Excel</a><button id="imprimir-proforma" type="button">Imprimir proforma</button></nav><p>Impresión: A4 vertical, mitad superior (21 × 14,85 cm), escala 100 % y una página por hoja. La mitad inferior queda libre. Texto de 13 puntos y nombre del taller de 19 puntos. Los servicios continúan en otras hojas cuando sea necesario. Sin encabezados ni pies del navegador.</p></header>
 <main>@for(var pagina=0;pagina<grupos.Count;pagina++){<partial name="_Pagina" model="new VistaProforma(Model,pagina+1,grupos.Count,grupos[pagina].ToList())"/>}</main>
 <script src="~/js/proforma.js" asp-append-version="true"></script></body></html>

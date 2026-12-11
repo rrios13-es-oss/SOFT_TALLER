@@ -18,6 +18,5 @@ public class InicioController(ServicioOperaciones operaciones):Controller {
     public IActionResult Reportes()=>Redirect("/reportes/indicadores");
     [HttpGet("/consultas/{modulo}")] public IActionResult Consulta(string modulo)=>Redirect(modulo switch{"ordenes"=>"/operaciones/ordenes","compras"=>"/operaciones/compras","inventario"=>"/operaciones/insumos","chatas"=>"/gestion/remolques",_=>"/gestion/"+modulo});
     public IActionResult Tecnologias()=>View();
-    public IActionResult Asistente()=>View();
     [AllowAnonymous,ResponseCache(Duration=0,Location=ResponseCacheLocation.None,NoStore=true)]public IActionResult Error()=>View(new ModeloError{IdentificadorSolicitud=Activity.Current?.Id??HttpContext.TraceIdentifier});
 }

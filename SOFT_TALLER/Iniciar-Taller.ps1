@@ -1,28 +1,33 @@
-﻿param([switch]$SinCompilar)
+param([switch]$SinCompilar)
+
 $ErrorActionPreference = 'Stop'
 $rutaWeb = $PSScriptRoot
-$rutaApi = Join-Path (Split-Path -Parent $rutaWeb) 'API_TALLER'
-if (-not (Test-Path -LiteralPath (Join-Path $rutaApi 'API_TALLER.csproj'))) { throw 'No se encontró el proyecto API_TALLER junto a SOFT_TALLER.' }
+$puerto = 5022
+$red = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties()
+if ($puerto -in $red.GetActiveTcpListeners().Port) {
+    Write-Host "El puerto $puerto está ocupado; no se ha iniciado SOFT_TALLER."
+    return
+}
+
+$dotnet = (Get-Command dotnet).Source
 if (-not $SinCompilar) {
-    dotnet build (Join-Path $rutaWeb 'SOFT_TALLER.slnx') --verbosity minimal
+    & $dotnet build (Join-Path $rutaWeb 'SOFT_TALLER.slnx') --verbosity minimal
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo compilar la solución.' }
 }
+
+$ensamblado = Join-Path $rutaWeb 'bin\Debug\net10.0\SOFT_TALLER.dll'
+if (-not (Test-Path -LiteralPath $ensamblado)) { throw 'Falta compilar SOFT_TALLER.' }
+
 $registros = Join-Path $rutaWeb 'Registros'
 New-Item -ItemType Directory -Path $registros -Force | Out-Null
-$procesos = @()
-$entornoAnterior = $env:ASPNETCORE_ENVIRONMENT
-$env:ASPNETCORE_ENVIRONMENT = 'Development'
-foreach ($servicio in @(@{Nombre='API_TALLER';Ruta=$rutaApi;Puerto=5023},@{Nombre='SOFT_TALLER';Ruta=$rutaWeb;Puerto=5022})) {
-    if (Get-NetTCPConnection -LocalPort $servicio.Puerto -State Listen -ErrorAction SilentlyContinue) {
-        Write-Host "El puerto $($servicio.Puerto) está ocupado; no se ha iniciado $($servicio.Nombre)."
-        continue
-    }
-    $ensamblado = Join-Path $servicio.Ruta "bin\Debug\net10.0\$($servicio.Nombre).dll"
-    if (-not (Test-Path -LiteralPath $ensamblado)) { throw "Falta compilar $($servicio.Nombre)." }
-    $proceso = Start-Process -FilePath (Get-Command dotnet).Source -ArgumentList @(('"' + $ensamblado + '"'),'--urls',"http://127.0.0.1:$($servicio.Puerto)") -WorkingDirectory $servicio.Ruta -WindowStyle Hidden -RedirectStandardOutput (Join-Path $registros "$($servicio.Nombre).salida.log") -RedirectStandardError (Join-Path $registros "$($servicio.Nombre).errores.log") -PassThru
-    $procesos += [PSCustomObject]@{Servicio=$servicio.Nombre;IdentificadorProceso=$proceso.Id;Puerto=$servicio.Puerto}
-}
-if ($procesos.Count -gt 0) { $procesos | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $registros 'procesos.json') -Encoding UTF8 }
-$env:ASPNETCORE_ENVIRONMENT = $entornoAnterior
-Write-Host 'Taller Ríos: http://localhost:5022'
-Write-Host 'La clave del asistente se configura únicamente en API_TALLER.'
+$proceso = Start-Process -FilePath $dotnet `
+    -ArgumentList @(('"' + $ensamblado + '"'), '--urls', "http://127.0.0.1:$puerto", '--environment', 'Development') `
+    -WorkingDirectory $rutaWeb -WindowStyle Hidden -PassThru `
+    -RedirectStandardOutput (Join-Path $registros 'SOFT_TALLER.salida.log') `
+    -RedirectStandardError (Join-Path $registros 'SOFT_TALLER.errores.log')
+[PSCustomObject]@{
+    Servicio = 'SOFT_TALLER'
+    IdentificadorProceso = $proceso.Id
+    Puerto = $puerto
+} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $registros 'procesos.json') -Encoding UTF8
+Write-Host "Taller Ríos: http://localhost:$puerto"

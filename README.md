@@ -1,6 +1,6 @@
 # TALLER RIOS · Gestión integral
 
-Sistema en C#, ASP.NET Core MVC y SQL Server para clientes, unidades, órdenes de trabajo, servicios, inventario, compras, cobros y reportes. Incluye Bootstrap 5, Chart.js, Entity Framework Core y YARP para el asistente local de DeepSeek.
+Sistema en C#, ASP.NET Core MVC y SQL Server para clientes, unidades, órdenes de trabajo, servicios, inventario, compras, cobros y reportes. Incluye Bootstrap 5, Chart.js y Entity Framework Core.
 
 ## Proformas en Excel
 
@@ -34,7 +34,7 @@ dotnet build TALLER_RIOS.slnx --no-restore
 .\Iniciar-Taller.ps1 -SinCompilar
 ```
 
-Web: <http://localhost:5022/>. API local: <http://127.0.0.1:5023/>. En una instalación nueva se crea la primera cuenta desde la configuración inicial. El repositorio no incluye cuentas, contraseñas, registros del taller ni archivos de base de datos.
+Web: <http://localhost:5022/>. En una instalación nueva se crea la primera cuenta desde la configuración inicial. El repositorio no incluye cuentas, contraseñas, registros del taller ni archivos de base de datos.
 
 ## Módulos
 
@@ -42,7 +42,7 @@ Web: <http://localhost:5022/>. API local: <http://127.0.0.1:5023/>. En una insta
 - Clientes y unidades: clientes, remolques y semirremolques con sus registros.
 - Órdenes y servicios: estados, varios servicios por orden activa, precios históricos, consumos, abonos y proformas.
 - Inventario y compras: insumos, stock por almacén, movimientos, compras y gastos.
-- Reportes: indicadores, filtros por fechas/usuario, cartera por dinero cobrado, historial y asistente.
+- Reportes: indicadores, filtros por fechas/usuario, cartera por dinero cobrado e historial.
 
 El panel general incluye un atajo **Registrar orden**, navegación directa de cinco módulos y modo diurno/nocturno. Las escrituras validan permisos y usan transacciones; no se eliminan físicamente los movimientos económicos.
 
@@ -53,10 +53,6 @@ dotnet run --project Pruebas/Pruebas.csproj
 ```
 
 Las pruebas de negocio escriben solo en SQLite temporal en memoria. Cubren servicios, precios, stock, reversión, compras, gastos, abonos, permisos, filtros, proformas automáticas, conservación de datos, cierres repetidos, reversión si falla el guardado del documento y continuación de documentos extensos. No usan cuentas reales ni incluyen acceso automático al proyecto web. Si se establece la variable `EXPORTAR_MUESTRA_PROFORMA=1`, también generan un Excel de muestra en `outputs/`, carpeta excluida de Git.
-
-## Asistente
-
-La API obtiene `DeepSeek:ClaveApi` de secretos de desarrollo o de la variable `DeepSeek__ClaveApi` del servidor. La clave no forma parte del repositorio. YARP conecta la web con la API local. El asistente no lee ni modifica los datos del taller.
 
 ## Documentación histórica
 
